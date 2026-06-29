@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b4bli0mlhxaop"]
+
+[ext_resource type="Script" uid="uid://b08hifc0ax1of" path="res://unused/test_scripts/test_node.gd" id="1_fa86r"]
+
+[sub_resource type="Curve" id="Curve_yit0j"]
+_data = [Vector2(0, 0.1584022), 0.0, 0.53401685, 0, 0, Vector2(0.5612903, 0.3338843), 0.0, 0.0, 0, 0, Vector2(1, 0.88898075), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Node" type="Node" unique_id=1078176082]
+script = ExtResource("1_fa86r")
+curve = SubResource("Curve_yit0j")

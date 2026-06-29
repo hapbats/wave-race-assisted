@@ -1,0 +1,381 @@
+[gd_scene format=3 uid="uid://ci72k5p1n5pnb"]
+
+[ext_resource type="Script" uid="uid://b303ojw6epp5m" path="res://scripts/world/lagoon.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://f6unt6al5lhq" path="res://scenes/player/wave_racer.tscn" id="2_7mycd"]
+[ext_resource type="Shader" uid="uid://dc47gadbe2moi" path="res://shaders/ripple_shader_2.gdshader" id="2_272bh"]
+[ext_resource type="PackedScene" uid="uid://bves2on5kftdx" path="res://scenes/collectibles/collectible.tscn" id="2_lquwl"]
+[ext_resource type="Script" uid="uid://desx31ix5lp7d" path="res://scripts/debug/debug_overlay.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://cs4wmqa7wtws7" path="res://scripts/world/circular_bumper.gd" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://nascwcfx8xo2" path="res://scenes/collectibles/collectible_second.tscn" id="5_7mycd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5vw27"]
+shader = ExtResource("2_272bh")
+shader_parameter/player_pos = Vector2(400, 300)
+shader_parameter/max_radius = 150.0
+shader_parameter/frequency = 0.18
+shader_parameter/speed = 8.0
+shader_parameter/strength = 5.0
+shader_parameter/player_velocity = Vector2(0, 0)
+shader_parameter/wake_back_offset = 24.0
+
+[sub_resource type="Curve" id="Curve_272bh"]
+resource_local_to_scene = true
+_limits = [0.0, 1.0, 0.0, 6.5]
+bake_resolution = 102
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(3.959391, 0.9261784), 0.10680427, 0.10680427, 0, 0, Vector2(6.5, 0.414348), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2yge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h2yge"]
+radius = 239.53485
+
+[node name="Lagoon" type="Node" unique_id=75781062]
+script = ExtResource("1_0xm2m")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1626751834]
+position = Vector2(3485, 2074)
+zoom = Vector2(0.18, 0.18)
+
+[node name="RippleLayer" type="CanvasLayer" parent="." unique_id=605957526]
+visible = false
+
+[node name="RippleRect" type="ColorRect" parent="RippleLayer" unique_id=1408791928]
+material = SubResource("ShaderMaterial_5vw27")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+localize_numeral_system = false
+
+[node name="WaveRacer10" parent="." unique_id=1381201635 instance=ExtResource("2_7mycd")]
+position = Vector2(3486, 1608)
+_theta_d_turn_curve = SubResource("Curve_272bh")
+
+[node name="DebugLayer" type="CanvasLayer" parent="." unique_id=133599967]
+
+[node name="DebugOverlay" type="Control" parent="DebugLayer" unique_id=786343287]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_h2yge")
+
+[node name="SpeedLabel" type="Label" parent="DebugLayer/DebugOverlay" unique_id=1393108584]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 790.00006
+offset_right = 192.68657
+offset_bottom = 816.4926
+scale = Vector2(1.2, 1.2)
+text = "0"
+uppercase = true
+
+[node name="SpeedRatioLabel" type="Label" parent="DebugLayer/DebugOverlay" unique_id=1636493149]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 10.0
+offset_right = 406.0
+offset_bottom = 33.0
+
+[node name="ThetaDLabel" type="Label" parent="DebugLayer/DebugOverlay" unique_id=2043377455]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ControllerSlotLabel" type="Label" parent="DebugLayer/DebugOverlay"]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 116.0
+offset_bottom = 100.0
+text = "controller:
+1"
+uppercase = true
+
+[node name="Collectibles" type="Node" parent="." unique_id=2095848488]
+
+[node name="Collectible" parent="Collectibles" unique_id=960636015 instance=ExtResource("2_lquwl")]
+position = Vector2(1898, 522)
+
+[node name="Collectible2" parent="Collectibles" unique_id=1670886383 instance=ExtResource("2_lquwl")]
+position = Vector2(611, 3264)
+
+[node name="Collectible8" parent="Collectibles" unique_id=1983726191 instance=ExtResource("2_lquwl")]
+position = Vector2(315, 446)
+
+[node name="Collectible10" parent="Collectibles" unique_id=1397415722 instance=ExtResource("2_lquwl")]
+position = Vector2(5614, 1016)
+
+[node name="Collectible11" parent="Collectibles" unique_id=498104498 instance=ExtResource("2_lquwl")]
+position = Vector2(3571, 3511)
+
+[node name="Collectible12" parent="Collectibles" unique_id=1468749558 instance=ExtResource("2_lquwl")]
+position = Vector2(4317, 2575)
+
+[node name="Collectible9" parent="Collectibles" unique_id=528712458 instance=ExtResource("2_lquwl")]
+position = Vector2(2814, 2729)
+
+[node name="Collectible3" parent="Collectibles" unique_id=1663214392 instance=ExtResource("2_lquwl")]
+position = Vector2(5825, 3300)
+
+[node name="Collectible4" parent="Collectibles" unique_id=158645238 instance=ExtResource("2_lquwl")]
+position = Vector2(5882, 2042)
+
+[node name="Collectible5" parent="Collectibles" unique_id=2017083482 instance=ExtResource("2_lquwl")]
+position = Vector2(1350, 1955)
+
+[node name="Collectible6" parent="Collectibles" unique_id=1413535287 instance=ExtResource("2_lquwl")]
+position = Vector2(4789, 962)
+
+[node name="Collectible7" parent="Collectibles" unique_id=803177077 instance=ExtResource("2_lquwl")]
+position = Vector2(3074, 997)
+
+[node name="Collectible13" parent="Collectibles" unique_id=1941424364 instance=ExtResource("2_lquwl")]
+position = Vector2(2907, 1479)
+
+[node name="Collectible14" parent="Collectibles" unique_id=225101457 instance=ExtResource("2_lquwl")]
+position = Vector2(4385, 1677)
+
+[node name="Collectible15" parent="Collectibles" unique_id=1283555932 instance=ExtResource("5_7mycd")]
+position = Vector2(2667, 599)
+
+[node name="Bumpers" type="Node" parent="." unique_id=1111967969]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Bumpers" unique_id=2022187189]
+position = Vector2(534.9997, 1551.9998)
+rotation = -3.0658302
+scale = Vector2(2.12, 2.12)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D" unique_id=1971582554]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D" unique_id=152399213]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Bumpers" unique_id=1512078975]
+position = Vector2(3035.9998, 3855.9995)
+rotation = 1.5824007
+scale = Vector2(0.74, 7.3299994)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D4" unique_id=2144007980]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D4" unique_id=118328661]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="Bumpers" unique_id=210485665]
+position = Vector2(1385.9999, 2951.0002)
+rotation = 2.0448797
+scale = Vector2(1.1934774, 2.2027872)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D7" unique_id=1644807624]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D7" unique_id=1970985140]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="Bumpers" unique_id=1309462210]
+position = Vector2(3853.0002, 3159.0005)
+rotation = -1.6881355
+scale = Vector2(0.9789343, -3.946405)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D8" unique_id=1911483969]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D8" unique_id=1479380773]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="Bumpers" unique_id=1375108263]
+position = Vector2(3103.9995, -120.00038)
+rotation = 1.641171
+scale = Vector2(0.74, 7.3299994)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D5" unique_id=1951747908]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D5" unique_id=238650186]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Bumpers" unique_id=1730549520]
+position = Vector2(921.0001, 907.99994)
+rotation = -0.9643941
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D3" unique_id=1235840756]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D3" unique_id=1597370254]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D13" type="StaticBody2D" parent="Bumpers" unique_id=1149866067]
+position = Vector2(1497, 1076.0001)
+rotation = -1.5908866
+scale = Vector2(0.8761979, 1.4128116)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D13" unique_id=656883953]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D13" unique_id=2122653573]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D9" type="StaticBody2D" parent="Bumpers" unique_id=1737709116]
+position = Vector2(2856, 2048.0005)
+rotation = 1.824247
+scale = Vector2(2.5372746, -2.3776164)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D9" unique_id=603829742]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D9" unique_id=1021193528]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D10" type="StaticBody2D" parent="Bumpers" unique_id=1829106181]
+position = Vector2(4873.9995, 1954.9999)
+rotation = 3.1382735
+scale = Vector2(1.5607624, -1.2145416)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D10" unique_id=172584742]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D10" unique_id=1471171244]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D12" type="StaticBody2D" parent="Bumpers" unique_id=341943796]
+position = Vector2(3750.0002, 1423)
+rotation = 3.1382735
+scale = Vector2(1.8412217, -2.153854)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D12" unique_id=1959274680]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D12" unique_id=891687615]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D11" type="StaticBody2D" parent="Bumpers" unique_id=1574327855]
+position = Vector2(5235.9995, 2700)
+rotation = 2.157213
+scale = Vector2(1.5607625, -1.2145416)
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D11" unique_id=746769961]
+position = Vector2(53.189575, -177.32562)
+rotation = -1.9492738
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Bumpers/StaticBody2D11" unique_id=1340751280]
+position = Vector2(57.189453, 256.67438)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Bumpers" unique_id=1086125757]
+position = Vector2(6659.999, 2161.9998)
+rotation = -2.947574
+scale = Vector2(0.9246294, -6.1337337)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D2" unique_id=1653182369]
+position = Vector2(169.69531, -47.30078)
+rotation = -0.93497086
+scale = Vector2(0.99999994, 0.99999994)
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D5" type="Polygon2D" parent="Bumpers/StaticBody2D2" unique_id=2017483483]
+position = Vector2(-196.70648, 185.3396)
+rotation = 1.014303
+scale = Vector2(0.99999994, 0.99999994)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="Bumpers" unique_id=2071470422]
+position = Vector2(47.000393, 2124)
+rotation = -2.947574
+scale = Vector2(0.9246294, -6.1337337)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Bumpers/StaticBody2D6" unique_id=466258547]
+position = Vector2(169.69531, -47.30078)
+rotation = -0.93497086
+scale = Vector2(0.99999994, 0.99999994)
+polygon = PackedVector2Array(364.3321, -1.4820557, 130.396, 18.4906, -550.2605, -204.82013, -527.37305, -273.20258)
+
+[node name="Polygon2D5" type="Polygon2D" parent="Bumpers/StaticBody2D6" unique_id=666682030]
+position = Vector2(-196.70648, 185.3396)
+rotation = 1.014303
+scale = Vector2(0.99999994, 0.99999994)
+polygon = PackedVector2Array(-35, -562, 9, 153, -63, 157, -140, -772)
+uv = PackedVector2Array(-312.5, -60, 49, -38, 48.5, -11, -283.5, -30)
+
+[node name="Circle" type="StaticBody2D" parent="Bumpers" unique_id=1328484968]
+position = Vector2(3718, 335.99997)
+rotation = -0.008013413
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("4_1bvp3")
+
+[node name="CShape" type="CollisionShape2D" parent="Bumpers/Circle" unique_id=1456962635]
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Circle2" type="StaticBody2D" parent="Bumpers" unique_id=2112235898]
+position = Vector2(5125, 1554)
+rotation = -0.008013413
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("4_1bvp3")
+
+[node name="CShape" type="CollisionShape2D" parent="Bumpers/Circle2" unique_id=86698313]
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Circle3" type="StaticBody2D" parent="Bumpers" unique_id=2115711830]
+position = Vector2(3486, 1996)
+rotation = -0.008013413
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("4_1bvp3")
+
+[node name="CShape" type="CollisionShape2D" parent="Bumpers/Circle3" unique_id=1183388180]
+shape = SubResource("CircleShape2D_h2yge")

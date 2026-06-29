@@ -1,0 +1,14 @@
+# Godot editor/import cache
+.godot/
+
+# Godot logs and temporary files
+*.tmp
+*.log
+
+# OS/editor metadata
+.DS_Store
+.idea/
+
+# Export output
+exports/
+builds/

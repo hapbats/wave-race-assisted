@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WaveRacerController2" format=3 uid="uid://bamn5q2oxy10v"]
+
+[ext_resource type="Script" uid="uid://dbn1jqcmtuxnx" path="res://scripts/movement/wave_racer_controller_3.gd" id="1_lym7k"]
+[ext_resource type="Curve" uid="uid://cwdiixix2nee7" path="res://resources/curves/theta_d_turn_curve_02.tres" id="2_0hdv3"]
+
+[resource]
+script = ExtResource("1_lym7k")
+theta_d_turn_curve = ExtResource("2_0hdv3")
+sideways_speed_penalty = 1900.0
+low_speed_turn_multiplier = 0.25
+nose_reset_speed_threshold = 0.01
+display_name = "Wave Racer 3"

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://nascwcfx8xo2"]
+
+[ext_resource type="Script" uid="uid://dylpxttyxlloi" path="res://scripts/collectibles/collectible_second.gd" id="1_a1e3q"]
+[ext_resource type="PackedScene" uid="uid://bves2on5kftdx" path="res://scenes/collectibles/collectible.tscn" id="2_dhepj"]
+
+[node name="Node2D" type="Node2D" unique_id=1315262326]
+script = ExtResource("1_a1e3q")
+
+[node name="Collectible" parent="." unique_id=1670886383 instance=ExtResource("2_dhepj")]

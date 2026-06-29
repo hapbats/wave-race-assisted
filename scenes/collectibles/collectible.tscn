@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bves2on5kftdx"]
+
+[ext_resource type="Script" uid="uid://cix1ineivuc7s" path="res://scripts/collectibles/collectible.gd" id="1_bkg8t"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_61c27"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pg6c"]
+size = Vector2(32.656246, 31.718746)
+
+[node name="Collectible" type="Area2D" unique_id=1670886383]
+script = ExtResource("1_bkg8t")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1846996973]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(217, 214.00002)
+mesh = SubResource("QuadMesh_61c27")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368597239]
+scale = Vector2(6.4, 6.4)
+shape = SubResource("RectangleShape2D_1pg6c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

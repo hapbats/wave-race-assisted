@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ClassicWaveRacerController" format=3 uid="uid://dc16iu8qd0xr0"]
+
+[ext_resource type="Script" uid="uid://ceaguphiex01y" path="res://scripts/movement/classic_wave_racer_controller.gd" id="1_h8x7e"]
+[ext_resource type="Curve" uid="uid://cwdiixix2nee7" path="res://resources/curves/theta_d_turn_curve_02.tres" id="2_h8x7e"]
+
+[resource]
+script = ExtResource("1_h8x7e")
+theta_d_turn_curve = ExtResource("2_h8x7e")
+reverse_velocity_turn_mod = 1.0
+display_name = "Classic Wave Racer"

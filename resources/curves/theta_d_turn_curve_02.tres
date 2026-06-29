@@ -1,0 +1,8 @@
+[gd_resource type="Curve" format=3 uid="uid://cwdiixix2nee7"]
+
+[resource]
+resource_local_to_scene = true
+_limits = [0.0, 1.0, 0.0, 6.5]
+bake_resolution = 102
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(3.959391, 0.9261784), 0.10680427, 0.10680427, 0, 0, Vector2(6.5, 0.414348), 0.0, 0.0, 0, 0]
+point_count = 3
